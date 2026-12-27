@@ -6,7 +6,7 @@ source "https://gems.karafka.io" do
   gem "karafka-license"
 end
 
-ruby "3.3.12"
+ruby "3.3.14"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"

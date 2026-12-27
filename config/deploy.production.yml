@@ -33,7 +33,7 @@ builder:
 <% end %>
   dockerfile: Dockerfile
   args:
-    RUBY_VERSION: "3.3.12"
+    RUBY_VERSION: "3.3.14"
     RAILS_ENV: "production"
   secrets:
     - BUNDLE_GEMS__KARAFKA__IO

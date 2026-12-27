@@ -1,7 +1,7 @@
 # syntax = docker/dockerfile:1
 
-ARG RUBY_VERSION=3.3.12
-ARG NODE_VERSION=24.21.0
+ARG RUBY_VERSION=3.3.14
+ARG NODE_VERSION=24.24.0
 FROM docker.io/library/node:${NODE_VERSION}-bookworm-slim AS node
 
 FROM docker.io/library/ruby:${RUBY_VERSION}-slim AS base
