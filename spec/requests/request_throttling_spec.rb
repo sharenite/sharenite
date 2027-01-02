@@ -2,63 +2,64 @@
 
 require "rails_helper"
 
+# In-memory stand-in for the Redis commands that throttling uses
+class FakeRedis
+  def initialize
+    @values = {}
+    @expirations = {}
+  end
+
+  def get(key)
+    cleanup!(key)
+    @values[key]
+  end
+
+  def set(key, value, ex: nil)
+    @values[key] = value
+    @expirations[key] = Time.current + ex if ex
+    value
+  end
+
+  def incr(key)
+    cleanup!(key)
+    @values[key] = @values.fetch(key, 0).to_i + 1
+  end
+
+  def expire(key, ttl)
+    cleanup!(key)
+    return false unless @values.key?(key)
+
+    @expirations[key] = Time.current + ttl
+    true
+  end
+
+  def ttl(key)
+    cleanup!(key)
+    expires_at = @expirations[key]
+    return -1 if expires_at.blank?
+
+    remaining = (expires_at - Time.current).ceil
+    remaining.positive? ? remaining : -2
+  end
+
+  def del(key)
+    @values.delete(key)
+    @expirations.delete(key)
+  end
+
+  private
+
+  def cleanup!(key)
+    expires_at = @expirations[key]
+    return if expires_at.blank? || expires_at > Time.current
+
+    @values.delete(key)
+    @expirations.delete(key)
+  end
+end
+
 RSpec.describe "Request throttling", type: :request do
   include ActiveSupport::Testing::TimeHelpers
-
-  class FakeRedis
-    def initialize
-      @values = {}
-      @expirations = {}
-    end
-
-    def get(key)
-      cleanup!(key)
-      @values[key]
-    end
-
-    def set(key, value, ex: nil)
-      @values[key] = value
-      @expirations[key] = Time.current + ex if ex
-      value
-    end
-
-    def incr(key)
-      cleanup!(key)
-      @values[key] = @values.fetch(key, 0).to_i + 1
-    end
-
-    def expire(key, ttl)
-      cleanup!(key)
-      return false unless @values.key?(key)
-
-      @expirations[key] = Time.current + ttl
-      true
-    end
-
-    def ttl(key)
-      cleanup!(key)
-      expires_at = @expirations[key]
-      return -1 if expires_at.blank?
-
-      remaining = (expires_at - Time.current).ceil
-      remaining.positive? ? remaining : -2
-    end
-
-    def del(key)
-      @values.delete(key)
-      @expirations.delete(key)
-    end
-
-    private
-
-    def cleanup!(key)
-      expires_at = @expirations[key]
-      return if expires_at.blank? || expires_at > Time.current
-
-      @values.delete(key)
-      @expirations.delete(key)
-    end
-  end
 
   around do |example|
     original_redis = $redis

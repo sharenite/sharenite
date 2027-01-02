@@ -47,10 +47,7 @@ ActiveAdmin.register Friend do
       selected_id = params.dig(:q, id_key).presence || params.dig(:q, id_key.to_s).presence
       query = params[query_key].to_s.strip
 
-      if selected_id.present?
-        params[:q].delete(email_key)
-        params[:q].delete(email_key.to_s)
-      elsif query.present?
+      if selected_id.blank? && query.present?
         params[:q][email_key] = query
       else
         params[:q].delete(email_key)

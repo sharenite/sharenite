@@ -22,7 +22,7 @@ class IgdbGetGame
   end
   # rubocop:enable all
 
-  # rubocop:disable Metrics:AbcSize
+  # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
   def call_igdb
     url = URI("https://api.igdb.com/v4/games")
 

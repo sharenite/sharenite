@@ -28,7 +28,6 @@ module Profiles
           render_create_errors and return
         end
 
-        igdb_cache = nil
         igdb_cache = IgdbCache.get_by_igdb_id(igdb_id)
         desired_position = parse_position(playlist_item_params[:order])
         next_order = (@playlist.playlist_items.maximum(:order) || 0) + 1
@@ -65,7 +64,6 @@ module Profiles
           render_update_errors and return
         end
 
-        igdb_cache = nil
         igdb_cache = IgdbCache.get_by_igdb_id(igdb_id)
         desired_position = parse_position(playlist_item_params[:order])
         respond_to do |format|
@@ -110,7 +108,7 @@ module Profiles
         Rails.logger.error(
           "Failed to reorder playlist items for playlist #{@playlist&.id}: #{e.class}: #{e.message}"
         )
-        render json: { error: "Unable to reorder playlist items." }, status: :unprocessable_entity
+        render json: { error: "Unable to reorder playlist items." }, status: :unprocessable_content
       end
 
       private

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Job that performs a full library sync asynchornously
-# rubocop:disable Metrics:ClassLength
+# rubocop:disable Metrics/ClassLength, Metrics/AbcSize, Metrics/BlockLength, Metrics/MethodLength
 class PartialLibrarySyncService
   def initialize(games, user, sync_job)
     @games = games
@@ -128,4 +128,4 @@ class PartialLibrarySyncService
     sharenite_source
   end
 end
-# rubocop:enable Metrics:ClassLength
+# rubocop:enable Metrics/ClassLength, Metrics/AbcSize, Metrics/BlockLength, Metrics/MethodLength

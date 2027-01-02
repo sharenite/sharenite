@@ -38,7 +38,7 @@ module Profiles
           # rubocop:enable Rails/I18nLocaleTexts
         else
           format.turbo_stream { render turbo_stream: turbo_stream.replace("profile_errors", partial: "profile_errors") }
-          format.html { render :edit, status: :unprocessable_entity }
+          format.html { render :edit, status: :unprocessable_content }
         end
       end
     end

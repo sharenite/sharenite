@@ -18,7 +18,7 @@ RSpec.describe "profiles/profiles/index" do
 
   it "renders a list of profiles" do
     render
-    assert_select "table tbody tr td", text: "Name".to_s, count: 2
+    assert_select "table tbody tr td", text: "Name", count: 2
   end
 
   it "renders the running game summary under the profile name when provided" do

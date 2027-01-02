@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Job that performs a full library sync asynchornously
-# rubocop:disable Metrics:ClassLength
+# rubocop:disable Metrics/ClassLength, Metrics/AbcSize, Metrics/BlockLength, Metrics/MethodLength, Metrics/ParameterLists
 class FullLibrarySyncService
   MissingFullSyncIdsError = Class.new(StandardError)
   InvalidFullSyncIdsError = Class.new(StandardError)
@@ -178,4 +178,4 @@ class FullLibrarySyncService
     sharenite_source
   end
 end
-# rubocop:enable Metrics:ClassLength
+# rubocop:enable Metrics/ClassLength, Metrics/AbcSize, Metrics/BlockLength, Metrics/MethodLength, Metrics/ParameterLists

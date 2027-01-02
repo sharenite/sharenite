@@ -274,13 +274,13 @@ ActiveAdmin.register SyncJob do
   member_action :mark_dead, method: :put do
     unless mark_dead_state!(resource)
       # rubocop:disable Rails/I18nLocaleTexts
-      redirect_back fallback_location: collection_path(scope: params[:scope]), alert: "Could not mark SyncJob as dead."
+      redirect_back_or_to collection_path(scope: params[:scope]), alert: "Could not mark SyncJob as dead."
       # rubocop:enable Rails/I18nLocaleTexts
       next
     end
 
     # rubocop:disable Rails/I18nLocaleTexts
-    redirect_back fallback_location: collection_path(scope: params[:scope]), notice: "SyncJob was marked as dead."
+    redirect_back_or_to collection_path(scope: params[:scope]), notice: "SyncJob was marked as dead."
     # rubocop:enable Rails/I18nLocaleTexts
   end
 
@@ -327,7 +327,7 @@ ActiveAdmin.register SyncJob do
     redirect_to resource_path(resource), notice: "SyncJob was re-queued to library.sync."
     # rubocop:enable Rails/I18nLocaleTexts
   rescue StandardError => e
-    redirect_back fallback_location: collection_path(scope: params[:scope]), alert: "Retry failed: #{e.message}"
+    redirect_back_or_to collection_path(scope: params[:scope]), alert: "Retry failed: #{e.message}"
   end
 
   action_item :mark_dead, only: :show do
@@ -360,7 +360,7 @@ ActiveAdmin.register SyncJob do
       end
     end
 
-    redirect_back fallback_location: collection_path(scope: params[:scope]), notice: "Marked #{marked} SyncJob(s) as dead. Skipped #{skipped}. Failed #{failed}."
+    redirect_back_or_to collection_path(scope: params[:scope]), notice: "Marked #{marked} SyncJob(s) as dead. Skipped #{skipped}. Failed #{failed}."
   end
 
   batch_action :retry_from_dead do |ids|
@@ -400,7 +400,7 @@ ActiveAdmin.register SyncJob do
       failed += 1
     end
 
-    redirect_back fallback_location: collection_path(scope: params[:scope]), notice: "Retried #{retried} dead SyncJob(s). Skipped #{skipped}. Failed #{failed}."
+    redirect_back_or_to collection_path(scope: params[:scope]), notice: "Retried #{retried} dead SyncJob(s). Skipped #{skipped}. Failed #{failed}."
   end
 
   batch_action :destroy do |ids|
@@ -422,7 +422,7 @@ ActiveAdmin.register SyncJob do
       failed += 1
     end
 
-    redirect_back fallback_location: collection_path(scope: params[:scope]), notice: "Deleted #{deleted} dead SyncJob(s). Skipped #{skipped} non-dead job(s). Failed #{failed}."
+    redirect_back_or_to collection_path(scope: params[:scope]), notice: "Deleted #{deleted} dead SyncJob(s). Skipped #{skipped} non-dead job(s). Failed #{failed}."
   end
 
   controller do
@@ -568,13 +568,13 @@ ActiveAdmin.register SyncJob do
 
     def redirect_non_dead_delete
       # rubocop:disable Rails/I18nLocaleTexts
-      redirect_back fallback_location: collection_path(scope: params[:scope]), alert: "Only dead SyncJobs can be deleted."
+      redirect_back_or_to collection_path(scope: params[:scope]), alert: "Only dead SyncJobs can be deleted."
       # rubocop:enable Rails/I18nLocaleTexts
     end
 
     def redirect_destroy_success
       # rubocop:disable Rails/I18nLocaleTexts
-      redirect_back fallback_location: collection_path(scope: params[:scope]), notice: "SyncJob was deleted."
+      redirect_back_or_to collection_path(scope: params[:scope]), notice: "SyncJob was deleted."
       # rubocop:enable Rails/I18nLocaleTexts
     end
   end

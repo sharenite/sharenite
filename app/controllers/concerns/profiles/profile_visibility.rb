@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "set"
-
 module Profiles
   # Shared visibility and stats helpers for profile pages.
   # rubocop:disable Metrics/ModuleLength

@@ -26,7 +26,7 @@ module RequestThrottling
     end
   end
 
-  Decision = Struct.new(:status, :rule, :actor, :retry_after, :limit, :count, keyword_init: true) do
+  Decision = Struct.new(:status, :rule, :actor, :retry_after, :limit, :request_count, keyword_init: true) do
     def allowed?
       status == :allow
     end
@@ -580,19 +580,19 @@ module RequestThrottling
     end
 
     def allow(count: 0)
-      Decision.new(status: :allow, rule: fallback_rule, actor: actor, retry_after: 0, limit: fallback_rule&.limit, count: count)
+      Decision.new(status: :allow, rule: fallback_rule, actor: actor, retry_after: 0, limit: fallback_rule&.limit, request_count: count)
     end
 
     def throttle(rule, count, retry_after)
-      Decision.new(status: :throttle, rule: rule, actor: actor, retry_after: retry_after, limit: rule.limit, count: count)
+      Decision.new(status: :throttle, rule: rule, actor: actor, retry_after: retry_after, limit: rule.limit, request_count: count)
     end
 
     def blocked(rule)
-      Decision.new(status: :block, rule: rule, actor: actor, retry_after: 0, limit: rule.limit, count: rule.limit)
+      Decision.new(status: :block, rule: rule, actor: actor, retry_after: 0, limit: rule.limit, request_count: rule.limit)
     end
 
     def temporarily_blocked(rule, retry_after)
-      Decision.new(status: :temporary_block, rule: rule, actor: actor, retry_after: retry_after, limit: rule.limit, count: rule.limit)
+      Decision.new(status: :temporary_block, rule: rule, actor: actor, retry_after: retry_after, limit: rule.limit, request_count: rule.limit)
     end
   end
 

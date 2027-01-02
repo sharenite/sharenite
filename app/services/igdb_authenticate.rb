@@ -6,7 +6,7 @@ class IgdbAuthenticate
     refresh_authentication_token
   end
 
-  # rubocop:disable Metrics:AbcSize
+  # rubocop:disable Metrics/AbcSize
   # rubocop:disable Style/GlobalVars
   def refresh_authentication_token
     url = URI("https://id.twitch.tv/oauth2/token?client_id=#{ENV.fetch('IGDB_CLIENT_ID', nil)}&client_secret=#{ENV.fetch('IGDB_CLIENT_SECRET', nil)}&grant_type=client_credentials")
