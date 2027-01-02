@@ -1,0 +1,36 @@
+#!/bin/sh
+
+# Removes Kamal's remote builders from this computer after a deploy.
+#
+# Docker Desktop connects to every remote builder every 15 minutes and never closes
+# those SSH sessions. In a few days hundreds of them fill the server's memory: on
+# 2027-01-02 this took down the staging VM.
+#
+# The next deploy creates the builder again in a few seconds. The build cache stays,
+# because BuildKit keeps running on the server.
+#
+# A problem here must not fail a deploy that already succeeded, so this always exits 0.
+
+command -v docker >/dev/null 2>&1 || exit 0
+
+docker context ls --format '{{.Name}}' 2>/dev/null | grep '^kamal-remote-ssh---.*-context$' |
+while read -r context; do
+  builder=${context%-context}
+
+  # Another project may be building on the same server right now. Its own hook cleans up.
+  if pgrep -f "buildx build.*$builder" >/dev/null 2>&1; then
+    echo "Builder $builder is in use, leaving it"
+    continue
+  fi
+
+  docker buildx rm --keep-daemon "$builder" </dev/null >/dev/null 2>&1
+  docker context rm "$context" </dev/null >/dev/null 2>&1 && echo "Removed remote builder $builder"
+done
+
+# Docker Desktop keeps the sessions it already opened, two per deploy. Close only those:
+# a running build has its own sessions, started by docker-buildx.
+for parent in $(pgrep -f '^com\.docker\.build'); do
+  pkill -P "$parent" -f 'docker system dial-stdio'
+done
+
+exit 0
