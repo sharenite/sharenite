@@ -16,6 +16,9 @@ fi
   set +a
   cd "${ROOT_DIR}"
 
+  # On the computer of the agents every deploy needs a pass, which Xenor approves on their phone. See config/access-pass in Homelab.
+  if command -v access-pass >/dev/null; then access-pass production "Sharenite: kamal $* ($(git log -1 --format='%h %s'))"; fi
+
   args=("$@")
   dest_args=(-d production)
 

@@ -18,6 +18,9 @@ fi
   export STAGING_TLS_PRIVATE_KEY_PATH="${STAGING_TLS_PRIVATE_KEY_PATH:-.kamal/certificates/staging/private-key.pem}"
   cd "${ROOT_DIR}"
 
+  # On the computer of the agents every deploy needs a pass, which Xenor approves on their phone. See config/access-pass in Homelab.
+  if command -v access-pass >/dev/null; then access-pass staging "Sharenite: kamal $* ($(git log -1 --format='%h %s'))"; fi
+
   args=("$@")
   dest_args=(-d staging)
 
